@@ -4,10 +4,10 @@ Choose the animation Hermes shows beside voice and agent activity. Voice Orbs us
 
 ## Install and choose an orb
 
-1. Use a Hermes Desktop build with the `orbs.renderers` SDK export. The `desktop-pluggable-orb` fork at `724f6291` supplies microphone levels but not playback levels. Use a build that includes `a1c76d00377b70a8aa25b9d1a40e135b94dee355` for both.
-2. Run `hermes plugins install kvnloo/hermes-voice-orbs` from a GitHub-authenticated checkout or shell with access to this private repo.
+1. Use a Hermes Desktop build that includes [the orb selection SDK export](https://github.com/kvnloo/hermes-agent/commit/0870225c4141130316f2ece42e83569035bc08f1). This fork revision includes both microphone and playback levels.
+2. Run `hermes plugins install kvnloo/hermes-voice-orbs`. To try the draft before it merges, add `--ref` followed by the full commit SHA from the pull request.
 3. Enable **Voice Orbs** in Desktop under **Capabilities → Plugins**. It starts off.
-4. Open **Settings → Plugins → Voice Orbs**, or press **⌘K** and search for `Voice orb`. Choose an orb, then start a voice recording. Desktop remembers your choice after restart. Select **Built-in indicator** to undo the visual change without disabling the plugin.
+4. Open **Settings → Plugins → Voice Orbs**. Or open the main command palette with **⌘K** on macOS or **Ctrl+K** on Linux and Windows, then search for `Voice orb`. If the palette opens in Settings search, select **Back / Settings** first. Choose an orb, then start a voice recording. Desktop remembers your choice after restart. Select **Built-in indicator** to undo the visual change without disabling the plugin.
 
 On a Desktop without the orb SDK, the settings page explains why it cannot apply an orb. The built-in indicator stays in place. With the OS reduced-motion preference on, Voice Orbs uses a still state marker and stops its animation and audio-driven motion.
 
