@@ -23,7 +23,7 @@ const server = createServer((request, response) => {
   } else if (request.url === '/') {
     response.setHeader('Content-Type', 'text/html')
     response.end(html)
-  } else response.writeHead(404).end()
+  } else response.writeHead(request.url === '/favicon.ico' ? 204 : 404).end()
 })
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
 let browser
@@ -32,6 +32,7 @@ try {
   const desktop = await browser.newPage({ viewport: { width: 860, height: 980 }, deviceScaleFactor: 1 })
   const errors = []
   desktop.on('pageerror', error => errors.push(error.message))
+  desktop.on('response', res => { if (res.status() >= 400) errors.push(`${res.status()} ${res.url()}`) })
   desktop.on('console', line => { if (line.type() === 'error') errors.push(line.text()) })
   await desktop.goto(`http://127.0.0.1:${server.address().port}`)
   await desktop.waitForFunction(() => !!window.gallery)
