@@ -17,6 +17,21 @@ Add one entry to `src/catalog.js` with a stable `id`, a visible `label`, and `mo
 
 Pin the library in `package-lock.json` and add its licence below and in `desktop/THIRD-PARTY-NOTICES.txt`. Run `npm ci`, `npm test`, and `npm run build`. Commit the rebuilt `desktop/plugin.js` so installation needs no Node toolchain. For rendered checks, set `HERMES_DESKTOP_SRC` to the matching Hermes fork checkout and run `npm run test:render` with Chrome installed.
 
+## Desktop verification
+
+The Linux Electron test on the linked Desktop revision installed the package from GitHub, selected orbs through Settings and the command palette, and reopened Desktop to confirm the saved choice. An injected microphone stream and loopback PCM exercised Desktop's audio paths. A mock inference server supplied the reply. No hosted model or physical microphone was used.
+
+The speaking benchmark ran one orb at a time in Desktop's 20 × 20 CSS pixel slot at 1× scale. Boat used ANGLE Vulkan with the SwiftShader software renderer. Each orb ran for two 10-second samples, in forward and reverse order. The ranges below show the median and p95 time spent inside the orb's animation callback in each sample. The callback count measures animation work, not distinct displayed frames. The timings exclude deferred paint, compositing, and GPU completion.
+
+| Orb | Callbacks/s | Median draw (ms) | p95 draw (ms) | 8 ms p95 budget |
+| --- | ---: | ---: | ---: | --- |
+| Thinking Orbs | 59.9 | 0.1–0.2 | 1.8 | Pass |
+| Ice Orb | 59.9 | 0.1 | 0.3–0.4 | Pass |
+| Jarvis Orb | 59.9 | 0.1–0.2 | 0.6 | Pass |
+| Webkubor | 59.9 | 0.2–0.3 | 0.4 | Pass |
+| Lalia Silk | 59.9 | <0.1–0.1 | 0.2 | Pass |
+| Orbloom | 59.9 | 4.3–4.4 | 5.6–5.7 | Pass |
+
 ## Licences
 
 | Orb | Library or adapter | Licence |
