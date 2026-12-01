@@ -1,0 +1,25 @@
+{
+  "name": "hermes-voice-orbs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "ai-orb": "4.0.0",
+    "lalia": "0.2.0",
+    "lanes-kit": "https://codeload.github.com/kvnloo/lanes-kit/tar.gz/6db245250cf3f6737feab357bc39af06d22d5546",
+    "orbloom": "0.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.1"
+  },
+  "overrides": {
+    "ice-orb": "https://codeload.github.com/kvnloo/ice-orb/tar.gz/9df5a62c7e6d5a6b6d24216837c6a21a3e64fda3",
+    "thinking-orbs": "0.3.2"
+  }
+}
